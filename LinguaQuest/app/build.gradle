@@ -1,0 +1,34 @@
+plugins { id 'com.android.application'; id 'com.google.gms.google-services' }
+
+def props = new Properties()
+def f = rootProject.file('local.properties')
+if (f.exists()) f.withInputStream { props.load(it) }
+
+android {
+  namespace 'com.example.linguaquest'
+  compileSdk 35
+  defaultConfig {
+    applicationId 'com.example.linguaquest'
+    minSdk 24
+    targetSdk 35
+    versionCode 1
+    versionName '1.0'
+    // Keys come from local.properties, not Java source
+    buildConfigField 'String', 'HF_API_KEY', "\"${props.getProperty('HF_API_KEY', '')}\""
+    buildConfigField 'String', 'HF_MODEL', "\"${props.getProperty('HF_MODEL', 'meta-llama/Llama-3.1-8B-Instruct')}\""
+  }
+  buildFeatures { buildConfig true }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+  implementation 'androidx.appcompat:appcompat:1.7.0'
+  implementation 'com.google.android.material:material:1.12.0'
+  implementation platform('com.google.firebase:firebase-bom:33.7.0')
+  implementation 'com.google.firebase:firebase-auth'
+  implementation 'com.google.firebase:firebase-firestore'
+  implementation 'androidx.credentials:credentials:1.3.0'
+  implementation 'androidx.credentials:credentials-play-services-auth:1.3.0'
+  implementation 'com.google.android.libraries.identity.googleid:googleid:1.1.1'
+  implementation 'com.google.mlkit:translate:17.0.3'
+  implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+}
